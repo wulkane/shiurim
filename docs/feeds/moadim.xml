@@ -21,6 +21,17 @@
     <itunes:type>episodic</itunes:type>
     <podcast:locked>no</podcast:locked>
     <item>
+      <title><![CDATA[משמעותו של חנוכה בימינו]]></title>
+      <description><![CDATA[התבוננות בסיבות לקביעת ימי החנוכה והרלוונטיות שלהם לתקופתנו]]></description>
+      <link>https://wulkane.github.io/shiurim/#l685315</link>
+      <guid isPermaLink="false">shiurim-l685315</guid>
+      <pubDate>Thu, 03 Dec 2026 20:59:00 GMT</pubDate>
+      <enclosure url="https://shiurim-media.wulkane.workers.dev/audio/l685315.m4a" length="17929622" type="audio/x-m4a"/>
+      <itunes:duration>1060</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
       <title><![CDATA[בין המצרים והגאולה]]></title>
       <description><![CDATA[סיבות שונות לגאולת ישראל (על פי החלוקה של הרב פרופ' יוני גרוסמן) ומקומם של ימי בין המצרים בדורנו]]></description>
       <link>https://wulkane.github.io/shiurim/#ld7576b</link>
