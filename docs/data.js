@@ -1072,6 +1072,14 @@ window.DATA = [
        "pocketcasts": "https://pca.st/episode/11d2e3a8-c60d-431b-9d30-c2634ecc9078",
        "youtube": "https://www.youtube.com/watch?v=Am4nJiXETOA&list=PLb3WLqCAf4ow"
       }
+     },
+     {
+      "id": "l685315",
+      "title": "משמעותו של חנוכה בימינו",
+      "desc": "התבוננות בסיבות לקביעת ימי החנוכה והרלוונטיות שלהם לתקופתנו",
+      "date": "03/12/2026",
+      "dur": "00:17:40",
+      "audio": "https://shiurim-media.wulkane.workers.dev/audio/l685315.m4a"
      }
     ]
    }
