@@ -922,6 +922,14 @@ window.DATA = [
       "date": "26/11/2026",
       "dur": "00:17:31",
       "audio": "https://shiurim-media.wulkane.workers.dev/audio/l5802e5.m4a"
+     },
+     {
+      "id": "la7202a",
+      "title": "לימוד תורה (3)- תורה ופרנסה",
+      "desc": "עיון במקומם של לימוד התורה והפרנסה בחיי האדם בעולמם של חז\"ל והראשונים",
+      "date": "17/12/2026",
+      "dur": "00:20:44",
+      "audio": "https://shiurim-media.wulkane.workers.dev/audio/la7202a.m4a"
      }
     ]
    }
