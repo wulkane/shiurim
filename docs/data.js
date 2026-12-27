@@ -930,6 +930,14 @@ window.DATA = [
       "date": "17/12/2026",
       "dur": "00:20:44",
       "audio": "https://shiurim-media.wulkane.workers.dev/audio/la7202a.m4a"
+     },
+     {
+      "id": "l07416b",
+      "title": "לימוד תורה (4)- התורה וחכמות החול",
+      "desc": "עיון בשיטות חכמינו על מקומן של חכמות החול ביחס ללימוד התורה",
+      "date": "27/12/2026",
+      "dur": "00:28:02",
+      "audio": "https://shiurim-media.wulkane.workers.dev/audio/l07416b.m4a"
      }
     ]
    }
