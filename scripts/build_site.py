@@ -91,7 +91,12 @@ def main():
         for sn in pod['seasons']:
             for l in sn['lessons']:
                 art = ROOT / 'art' / 'lessons' / f'{l["id"]}.jpg'
-                image = f'{media}art/lessons/{l["id"]}.jpg' if art.exists() else f'{site}og/{pod["key"]}.jpg'
+                if (OUT.parent / 'og' / 'l' / f'{l["id"]}.jpg').exists():   # made by render_share.py
+                    image = f'{site}og/l/{l["id"]}.jpg'
+                elif art.exists():
+                    image = f'{media}art/lessons/{l["id"]}.jpg'
+                else:
+                    image = f'{site}og/{pod["key"]}.jpg'
                 page = share_page(site, l['id'], l['title'], l['desc'] or sn['about'] or pod['about'], image)
                 target = pages / f'{l["id"]}.html'
                 if not target.exists() or target.read_text(encoding='utf-8') != page:

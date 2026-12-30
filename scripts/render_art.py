@@ -4,7 +4,7 @@ Uses the Edge (or Chrome) browser installed on the machine in headless mode, the
 Existing images are skipped; pass --force to redo them, or lesson ids to redo only those.
 Run: python scripts/render_art.py [--force] [l1a2b3c ...]
 """
-import os, re, subprocess, sys, tempfile, urllib.parse
+import os, re, shutil, subprocess, sys, tempfile, urllib.parse
 from pathlib import Path
 from PIL import Image
 
@@ -19,6 +19,13 @@ BROWSERS = [
     r'C:\Program Files\Microsoft\Edge\Application\msedge.exe',
     r'C:\Program Files\Google\Chrome\Application\chrome.exe',
 ]
+
+
+def find_browser():
+    browser = next((b for b in BROWSERS if os.path.exists(b)), None) or shutil.which('google-chrome')
+    if not browser:
+        sys.exit('Edge or Chrome not found')
+    return browser
 
 
 def split_title(row):
@@ -50,9 +57,7 @@ def main():
     args = sys.argv[1:]
     force = '--force' in args
     only = {a for a in args if a.startswith('l')}
-    browser = next((b for b in BROWSERS if os.path.exists(b)), None)
-    if not browser:
-        sys.exit('Edge or Chrome not found')
+    browser = find_browser()
     COVERS.mkdir(parents=True, exist_ok=True)
     LESSONS.mkdir(parents=True, exist_ok=True)
     if not only:

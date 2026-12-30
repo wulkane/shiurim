@@ -8,7 +8,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Hebrew:wght@400;500;600&family=Assistant:wght@400;600&display=swap" rel="stylesheet">
 <style>
   /* Square artwork, 1000x1000 CSS px (rendered at 1.5x or 3x). Params come in the URL hash:
-     #kind=cover|episode&icon=0..2&pod=...&small=...&big=... */
+     #kind=cover|episode|share&icon=0..2&pod=...&small=...&big=...
+     share is the picture a link to one lesson shows in a chat (scripts/render_share.py). */
   * { box-sizing:border-box; margin:0; }
   html, body { width:1000px; height:1000px; overflow:hidden; }
   body { font-family:'Assistant', Arial, sans-serif; color:#f5ecdc;
@@ -29,6 +30,13 @@
   .foot b { font-family:'Noto Serif Hebrew', serif; font-weight:500; color:#f5ecdc; }
   .cover .author { font-family:'Noto Serif Hebrew', serif; font-weight:500; color:#c99c5c; font-size:52px; margin-top:26px; }
   .cover .kicker { font-size:34px; letter-spacing:.12em; color:#d6c3a5; margin-bottom:18px; }
+  .share .box { inset:80px 110px; }
+  .share .art { width:210px; margin-bottom:26px; }
+  .share .kicker { font-size:36px; margin-bottom:10px; }
+  .share .pod { font-family:'Noto Serif Hebrew', serif; font-weight:600; font-size:100px; line-height:1.2; }
+  .share .rule { width:140px; height:2px; background:#c99c5c; opacity:.6; margin:30px 0; }
+  .share .big { line-height:1.35; text-wrap:balance; width:100%; }
+  .share .author { font-size:40px; margin-top:34px; }
 </style>
 </head>
 <body>
@@ -47,6 +55,11 @@ const icon = `<div class="art">${ICONS[+P.icon || 0]}</div>`;
 const root = document.getElementById('root');
 if (P.kind === 'cover') {
   root.innerHTML = `<div class="box">${icon}<div class="kicker">שיעורי תורה</div><div class="big" id="big">${esc(P.big)}</div><div class="author">אלעד וולקן</div></div>`;
+} else if (P.kind === 'share') {
+  document.body.className = 'cover share';
+  // "series (4)- subject" goes on two lines, broken where the dash is
+  const name = String(P.big || '').split(/\s*-\s+/).map(esc).join('<br>');
+  root.innerHTML = `<div class="box">${icon}<div class="kicker">שיעורי תורה</div><div class="pod">${esc(P.pod)}</div><div class="rule"></div><div class="big" id="big">${name}</div><div class="author">אלעד וולקן</div></div>`;
 } else {
   root.innerHTML = `${icon}<div class="box"><div class="small">${esc(P.small)}</div><div class="big" id="big">${esc(P.big)}</div></div>
     <div class="foot"><b>${esc(P.pod)}</b><span>אלעד וולקן</span></div>`;
@@ -55,8 +68,8 @@ if (P.kind === 'cover') {
 async function fit(){
   try { await document.fonts.ready; } catch(e){}
   const big = document.getElementById('big');
-  const maxH = P.kind === 'cover' ? 250 : 520, maxW = 780;
-  let size = P.kind === 'cover' ? 104 : 120;
+  const maxH = P.kind === 'cover' ? 250 : P.kind === 'share' ? 180 : 520, maxW = 780;
+  let size = P.kind === 'cover' ? 104 : P.kind === 'share' ? 62 : 120;
   big.style.fontSize = size + 'px';
   while ((big.scrollHeight > maxH || big.scrollWidth > maxW) && size > 40) { size -= 4; big.style.fontSize = size + 'px'; }
   document.title = 'ready';
