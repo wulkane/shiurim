@@ -10,7 +10,6 @@ import json, re, sys
 from common import ROOT, load_config
 from render_art import find_browser, render
 
-SERIES = {'emuna'}   # podcasts whose lessons get their own picture
 DOCS = ROOT / 'docs'
 
 
@@ -23,8 +22,6 @@ def main():
     browser = find_browser()
     (DOCS / 'og' / 'l').mkdir(parents=True, exist_ok=True)
     for pod in data:
-        if pod['key'] not in SERIES:
-            continue
         for lesson in (l for s in pod['seasons'] for l in s['lessons']):
             lid = lesson['id']
             out = DOCS / 'og' / 'l' / f'{lid}.jpg'

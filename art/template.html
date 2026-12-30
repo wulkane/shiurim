@@ -33,7 +33,10 @@
   .share .box { inset:80px 110px; }
   .share .art { width:210px; margin-bottom:26px; }
   .share .kicker { font-size:36px; margin-bottom:10px; }
-  .share .pod { font-family:'Noto Serif Hebrew', serif; font-weight:600; font-size:100px; line-height:1.2; }
+  .share .pod { font-family:'Noto Serif Hebrew', serif; font-weight:600; font-size:100px; line-height:1.2; text-wrap:balance; }
+  /* a long podcast name takes two lines, so the icon gives it room */
+  .share.long .art { width:170px; margin-bottom:20px; }
+  .share.long .pod { font-size:86px; }
   .share .rule { width:140px; height:2px; background:#c99c5c; opacity:.6; margin:30px 0; }
   .share .big { line-height:1.35; text-wrap:balance; width:100%; }
   .share .author { font-size:40px; margin-top:34px; }
@@ -56,7 +59,7 @@ const root = document.getElementById('root');
 if (P.kind === 'cover') {
   root.innerHTML = `<div class="box">${icon}<div class="kicker">שיעורי תורה</div><div class="big" id="big">${esc(P.big)}</div><div class="author">אלעד וולקן</div></div>`;
 } else if (P.kind === 'share') {
-  document.body.className = 'cover share';
+  document.body.className = 'cover share' + (String(P.pod).length > 14 ? ' long' : '');
   // "series (4)- subject" goes on two lines, broken where the dash is
   const name = String(P.big || '').split(/\s*-\s+/).map(esc).join('<br>');
   root.innerHTML = `<div class="box">${icon}<div class="kicker">שיעורי תורה</div><div class="pod">${esc(P.pod)}</div><div class="rule"></div><div class="big" id="big">${name}</div><div class="author">אלעד וולקן</div></div>`;
